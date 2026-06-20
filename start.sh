@@ -243,15 +243,11 @@ cd "$s" || {
 	exit 1
 }
 echo "Starting V Rising Dedicated Server with name $SERVERNAME"
-echo "Trying to remove /tmp/.X0-lock"
-rm /tmp/.X0-lock 2>&1
 echo " "
-echo "Starting Xvfb"
-Xvfb :0 -screen 0 1024x768x16 &
-echo "Launching wine64 V Rising"
+echo "Launching wine64 V Rising via xvfb-run (auto display)"
 echo " "
 v() {
-	DISPLAY=:0.0 wine64 /mnt/vrising/server/VRisingServer.exe -persistentDataPath $p -serverName "$SERVERNAME" "$override_savename" -logFile "$p/$logfile" "$game_port" "$query_port" 2>&1 &
+	xvfb-run --auto-servernum --server-args='-screen 0 1024x768x16' wine64 /mnt/vrising/server/VRisingServer.exe -persistentDataPath $p -serverName "$SERVERNAME" "$override_savename" -logFile "$p/$logfile" "$game_port" "$query_port" 2>&1 &
 }
 v
 # Gets the PID of the last command
