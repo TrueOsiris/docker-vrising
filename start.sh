@@ -38,7 +38,7 @@ if [ -z "$SERVERNAME" ]; then
 fi
 override_savename=""
 if [[ -n "$WORLDNAME" ]]; then
-	override_savename="-saveName $WORLDNAME"
+	override_savename="-saveName \"$WORLDNAME\""
 fi
 game_port=""
 if [[ -n $GAMEPORT ]]; then
@@ -251,7 +251,7 @@ Xvfb :0 -screen 0 1024x768x16 &
 echo "Launching wine64 V Rising"
 echo " "
 v() {
-	DISPLAY=:0.0 wine64 /mnt/vrising/server/VRisingServer.exe -persistentDataPath $p -serverName "$SERVERNAME" "$override_savename" -logFile "$p/$logfile" "$game_port" "$query_port" 2>&1 &
+	DISPLAY=:0.0 wine64 /mnt/vrising/server/VRisingServer.exe -persistentDataPath $p -serverName "$SERVERNAME" $override_savename -logFile "$p/$logfile" "$game_port" "$query_port" 2>&1 &
 }
 v
 # Gets the PID of the last command
